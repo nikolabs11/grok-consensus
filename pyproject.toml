@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grok-consensus"
+version = "0.1.0"
+description = "Deterministic, fail-closed multi-model consensus for JSON, vision points, and code-audit verdicts."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "nikolabs11" }]
+requires-python = ">=3.10"
+keywords = ["consensus", "grok", "llm", "audit", "vision"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+grok-consensus = "grok_consensus.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/nikolabs11/grok-consensus"
+Repository = "https://github.com/nikolabs11/grok-consensus"
+Issues = "https://github.com/nikolabs11/grok-consensus/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+grok_consensus = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
